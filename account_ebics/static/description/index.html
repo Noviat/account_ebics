@@ -1,6 +1,614 @@
-<!-- Generated from README.rst: edit the README, not this file. -->
-<div class="section" id="ebics-banking-protocol">
-<h1>EBICS Banking Protocol</h1>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="generator" content="Docutils 0.20.1: https://docutils.sourceforge.io/" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>README.rst</title>
+<style type="text/css">
+
+/* Minimal style sheet for the HTML output of Docutils.                    */
+/*                                                                         */
+/* :Author: Günter Milde, based on html4css1.css by David Goodger          */
+/* :Id: $Id: minimal.css 9079 2022-06-19 14:00:56Z milde $                                                               */
+/* :Copyright: © 2015, 2021 Günter Milde.                                  */
+/* :License: Released under the terms of the `2-Clause BSD license`_,      */
+/*    in short:                                                            */
+/*                                                                         */
+/*    Copying and distribution of this file, with or without modification, */
+/*    are permitted in any medium without royalty provided the copyright   */
+/*    notice and this notice are preserved.                                */
+/*                                                                         */
+/*    This file is offered as-is, without any warranty.                    */
+/*                                                                         */
+/* .. _2-Clause BSD license: http://www.spdx.org/licenses/BSD-2-Clause     */
+
+/* This CSS3 stylesheet defines rules for Docutils elements without        */
+/* HTML equivalent. It is required to make the document semantics visible. */
+/*                                                                         */
+/* .. _validates: http://jigsaw.w3.org/css-validator/validator$link        */
+
+/* titles */
+p.topic-title,
+p.admonition-title,
+p.system-message-title {
+  font-weight: bold;
+}
+p.sidebar-title,
+p.rubric {
+  font-weight: bold;
+  font-size: larger;
+}
+p.rubric {
+  color: maroon;
+}
+p.subtitle,
+p.section-subtitle,
+p.sidebar-subtitle {
+  font-weight: bold;
+  margin-top: -0.5em;
+}
+h1 + p.subtitle {
+  font-size: 1.6em;
+}
+a.toc-backref {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Warnings, Errors */
+.system-messages h2,
+.system-message-title,
+span.problematic {
+  color: red;
+}
+
+/* Inline Literals */
+.docutils.literal {
+  font-family: monospace;
+  white-space: pre-wrap;
+}
+/* do not wrap at hyphens and similar: */
+.literal > span.pre { white-space: nowrap; }
+
+/* Lists */
+
+/* compact and simple lists: no margin between items */
+.simple  li, .simple  ul, .simple  ol,
+.compact li, .compact ul, .compact ol,
+.simple  > li p, dl.simple  > dd,
+.compact > li p, dl.compact > dd {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+/* Nested Paragraphs */
+p:first-child { margin-top: 0; }
+p:last-child { margin-bottom: 0; }
+details > p:last-child { margin-bottom: 1em; }
+
+/* Table of Contents */
+.contents ul.auto-toc { /* section numbers present */
+  list-style-type: none;
+}
+
+/* Enumerated Lists */
+ol.arabic     { list-style: decimal }
+ol.loweralpha { list-style: lower-alpha }
+ol.upperalpha { list-style: upper-alpha }
+ol.lowerroman { list-style: lower-roman }
+ol.upperroman { list-style: upper-roman }
+
+/* Definition Lists and Derivatives */
+dt .classifier { font-style: italic }
+dt .classifier:before {
+  font-style: normal;
+  margin: 0.5em;
+  content: ":";
+}
+/* Field Lists and similar */
+/* bold field name, content starts on the same line */
+dl.field-list,
+dl.option-list,
+dl.docinfo {
+  display: flow-root;
+}
+dl.field-list > dt,
+dl.option-list > dt,
+dl.docinfo > dt {
+  font-weight: bold;
+  clear: left;
+  float: left;
+  margin: 0;
+  padding: 0;
+  padding-right: 0.2em;
+}
+/* Offset for field content (corresponds to the --field-name-limit option) */
+dl.field-list > dd,
+dl.option-list > dd,
+dl.docinfo > dd {
+  margin-left:  9em; /* ca. 14 chars in the test examples, fit all Docinfo fields */
+}
+/* start nested lists on new line */
+dd > dl:first-child,
+dd > ul:first-child,
+dd > ol:first-child {
+  clear: left;
+}
+/* start field-body on a new line after long field names */
+dl.field-list > dd > *:first-child,
+dl.option-list > dd > *:first-child
+{
+  display: inline-block;
+  width: 100%;
+  margin: 0;
+}
+
+/* Bibliographic Fields (docinfo) */
+dl.docinfo pre.address {
+  font: inherit;
+  margin: 0.5em 0;
+}
+dl.docinfo > dd.authors > p { margin: 0; }
+
+/* Option Lists */
+dl.option-list > dt { font-weight: normal; }
+span.option { white-space: nowrap; }
+
+/* Footnotes and Citations  */
+
+.footnote, .citation { margin: 1em 0; } /* default paragraph skip (Firefox) */
+/* hanging indent */
+.citation { padding-left: 2em; }
+.footnote { padding-left: 1.7em; }
+.footnote.superscript { padding-left: 1.0em; }
+.citation > .label { margin-left: -2em; }
+.footnote > .label { margin-left: -1.7em; }
+.footnote.superscript > .label { margin-left: -1.0em; }
+
+.footnote > .label + *,
+.citation > .label + * {
+  display: inline-block;
+  margin-top: 0;
+  vertical-align: top;
+}
+.footnote > .backrefs + *,
+.citation > .backrefs + * {
+  margin-top: 0;
+}
+.footnote > .label + p, .footnote > .backrefs + p,
+.citation > .label + p, .citation > .backrefs + p {
+  display: inline;
+  vertical-align: inherit;
+}
+
+.backrefs { user-select: none; }
+.backrefs > a { font-style: italic; }
+
+/* superscript footnotes */
+a[role="doc-noteref"].superscript,
+.footnote.superscript > .label,
+.footnote.superscript > .backrefs {
+  vertical-align: super;
+  font-size: smaller;
+  line-height: 1;
+}
+a[role="doc-noteref"].superscript > .fn-bracket,
+.footnote.superscript > .label > .fn-bracket {
+  /* hide brackets in display but leave for copy/paste */
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+}
+[role="doc-noteref"].superscript + [role="doc-noteref"].superscript {
+  padding-left: 0.15em; /* separate consecutive footnote references */
+  /* TODO: unfortunately, "+" also selects with text between the references. */
+}
+
+/* Alignment */
+.align-left   {
+  text-align: left;
+  margin-right: auto;
+}
+.align-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.align-right  {
+  text-align: right;
+  margin-left: auto;
+}
+.align-top    { vertical-align: top; }
+.align-middle { vertical-align: middle; }
+.align-bottom { vertical-align: bottom; }
+
+/* reset inner alignment in figures and tables */
+figure.align-left, figure.align-right,
+table.align-left, table.align-center, table.align-right {
+  text-align: inherit;
+}
+
+/* Text Blocks */
+.topic { margin: 1em 2em; }
+.sidebar,
+.admonition,
+.system-message {
+  margin: 1em 2em;
+  border: thin solid;
+  padding: 0.5em 1em;
+}
+div.line-block { display: block; }
+div.line-block div.line-block, pre { margin-left: 2em; }
+
+/* Code line numbers: dropped when copying text from the page */
+pre.code .ln { display: none; }
+pre.code code:before {
+  content: attr(data-lineno); /* …, none) fallback not supported by any browser */
+  color: gray;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+}
+td, th {
+  border: thin solid silver;
+  padding: 0 1ex;
+}
+.borderless td, .borderless th {
+  border: 0;
+  padding: 0;
+  padding-right: 0.5em /* separate table cells */
+}
+
+table > caption {
+  text-align: left;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+}
+table.captionbelow {
+  caption-side: bottom;
+}
+
+/* Document Header and Footer */
+header { border-bottom: 1px solid black; }
+footer { border-top: 1px solid black; }
+
+/* Images are block-level by default in Docutils */
+/* New HTML5 block elements: set display for older browsers */
+img, header, footer, main, aside, nav, section, figure, video, details {
+  display: block;
+}
+/* inline images */
+p img, p video, figure img, figure video {
+  display: inline;
+}
+
+</style>
+<style type="text/css">
+
+/* CSS31_ style sheet for the output of Docutils HTML writers.             */
+/* Rules for easy reading and pre-defined style variants.                  */
+/*                                                                         */
+/* :Author: Günter Milde, based on html4css1.css by David Goodger          */
+/* :Id: $Id: plain.css 9338 2023-04-08 21:08:47Z milde $                                                               */
+/* :Copyright: © 2015 Günter Milde.                                        */
+/* :License: Released under the terms of the `2-Clause BSD license`_,      */
+/*    in short:                                                            */
+/*                                                                         */
+/*    Copying and distribution of this file, with or without modification, */
+/*    are permitted in any medium without royalty provided the copyright   */
+/*    notice and this notice are preserved.                                */
+/*                                                                         */
+/*    This file is offered as-is, without any warranty.                    */
+/*                                                                         */
+/* .. _2-Clause BSD license: http://www.spdx.org/licenses/BSD-2-Clause     */
+/* .. _CSS3: https://www.w3.org/Style/CSS/                                 */
+
+
+/* Document Structure */
+/* ****************** */
+
+/* "page layout" */
+body {
+  margin: 0;
+  background-color: #dbdbdb;
+  --field-indent: 9em; /* default indent of fields in field lists */
+}
+main, footer, header {
+  line-height:1.6;
+  /* avoid long lines --> better reading */
+  /* optimum is 45…75 characters/line <http://webtypography.net/2.1.2> */
+  /* OTOH: lines should not be too short because of missing hyphenation, */
+  max-width: 50rem;
+  padding: 1px 2%; /* 1px on top avoids grey bar above title (mozilla) */
+  margin: auto;
+}
+main {
+  counter-reset: table figure;
+  background-color: white;
+}
+footer, header {
+  font-size: smaller;
+  padding: 0.5em 2%;
+  border: none;
+}
+
+/* Table of Contents */
+ul.auto-toc > li > p {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+nav.contents ul {
+  padding-left: 1em;
+}
+main > nav.contents ul ul ul ul:not(.auto-toc) {
+  list-style-type: '\2B29\ ';
+}
+main > nav.contents ul ul ul ul ul:not(.auto-toc) {
+  list-style-type: '\2B1D\ ';
+}
+
+/* Transitions */
+hr.docutils {
+  width: 80%;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  clear: both;
+}
+
+/* Paragraphs */
+
+/* vertical space (parskip) */
+p, ol, ul, dl, li,
+div.line-block,
+.footnote, .citation,
+div > math,
+table {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+h1, h2, h3, h4, h5, h6,
+dd, details > p:last-child {
+  margin-bottom: 0.5em;
+}
+
+/* Lists */
+/* ===== */
+
+/* Definition Lists */
+/* Indent lists nested in definition lists */
+dd > ul:only-child, dd > ol:only-child { padding-left: 1em; }
+
+/* Description Lists */
+/* styled like in most dictionaries, encyclopedias etc. */
+dl.description {
+  display: flow-root;
+}
+dl.description > dt {
+  font-weight: bold;
+  clear: left;
+  float: left;
+  margin: 0;
+  padding: 0;
+  padding-right: 0.3em;
+}
+dl.description > dd:after {
+  display: table;
+  content: "";
+  clear: left; /* clearfix for empty descriptions */
+}
+
+/* Field Lists */
+
+dl.field-list > dd,
+dl.docinfo > dd {
+  margin-left: var(--field-indent); /* adapted in media queries or HTML */
+}
+
+/* example for custom field-name width */
+dl.field-list.narrow > dd {
+  --field-indent: 5em;
+}
+/* run-in: start field-body on same line after long field names */
+dl.field-list.run-in > dd p {
+  display: block;
+}
+
+/* Bibliographic Fields */
+
+/* generally, bibliographic fields use dl.docinfo */
+/* but dedication and abstract are placed into divs */
+div.abstract p.topic-title {
+  text-align: center;
+}
+div.dedication {
+  margin: 2em 5em;
+  text-align: center;
+  font-style: italic;
+}
+div.dedication p.topic-title {
+  font-style: normal;
+}
+
+/* disclosures */
+details { padding-left: 1em; }
+summary { margin-left: -1em; }
+
+/* Text Blocks */
+/* =========== */
+
+/* Literal Blocks */
+pre.literal-block, pre.doctest-block,
+pre.math, pre.code {
+  font-family: monospace;
+}
+
+/* Block Quotes and Topics */
+bockquote { margin: 1em 2em; }
+blockquote p.attribution,
+.topic p.attribution {
+  text-align: right;
+  margin-left: 20%;
+}
+
+/* Tables */
+/* ====== */
+
+/* th { vertical-align: bottom; } */
+
+table tr { text-align: left; }
+
+/* "booktabs" style (no vertical lines) */
+table.booktabs {
+  border: 0;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.booktabs * {
+  border: 0;
+}
+table.booktabs th {
+  border-bottom: thin solid;
+}
+
+/* numbered tables (counter defined in div.document) */
+table.numbered > caption:before {
+  counter-increment: table;
+  content: "Table " counter(table) ": ";
+  font-weight: bold;
+}
+
+/* Explicit Markup Blocks */
+/* ====================== */
+
+/* Footnotes and Citations */
+/* ----------------------- */
+
+/* line on the left */
+.footnote-list {
+  border-left: solid thin;
+  padding-left: 0.25em;
+}
+
+/* Directives */
+/* ---------- */
+
+/* Body Elements */
+/* ~~~~~~~~~~~~~ */
+
+/* Images and Figures */
+
+/* let content flow to the side of aligned images and figures */
+figure.align-left,
+img.align-left,
+video.align-left,
+object.align-left {
+  clear: left;
+  float: left;
+  margin-right: 1em;
+}
+figure.align-right,
+img.align-right,
+video.align-right,
+object.align-right {
+  clear: right;
+  float: right;
+  margin-left: 1em;
+}
+/* Stop floating sidebars, images and figures */
+h1, h2, h3, h4, footer, header { clear: both; }
+
+/* Numbered figures */
+figure.numbered > figcaption > p:before {
+  counter-increment: figure;
+  content: "Figure " counter(figure) ": ";
+  font-weight: bold;
+}
+
+/* Admonitions and System Messages */
+.caution p.admonition-title,
+.attention p.admonition-title,
+.danger p.admonition-title,
+.error p.admonition-title,
+.warning p.admonition-title,
+div.error {
+  color: red;
+}
+
+/* Sidebar */
+/* Move right. In a layout with fixed margins, */
+/* it can be moved into the margin.            */
+aside.sidebar {
+  width: 30%;
+  max-width: 26em;
+  float: right;
+  clear: right;
+  margin-left: 1em;
+  margin-right: -1%;
+  background-color: #fffffa;
+}
+
+
+/* Code */
+pre.code { padding: 0.7ex }
+pre.code, code { background-color: #eeeeee }
+/* basic highlighting: for a complete scheme, see */
+/* https://docutils.sourceforge.io/sandbox/stylesheets/ */
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+/* Math */
+/* for math-output=MathML (for math-output=HTML, see math.css) */
+math .boldsymbol {
+  font-weight: bold;
+}
+mstyle.mathscr, mi.mathscr {
+  font-family: STIX, XITSMathJax_Script, rsfs10,
+               "Asana Math", Garamond, cursive;
+}
+
+/* Epigraph           */
+/* Highlights         */
+/* Pull-Quote         */
+/* Compound Paragraph */
+/* Container          */
+
+/* Inline Markup */
+/* ============= */
+
+sup, sub { line-height: 0.8; } /* do not add leading for lines with sup/sub */
+
+/* Inline Literals                                          */
+/* possible values: normal, nowrap, pre, pre-wrap, pre-line */
+/*   span.docutils.literal { white-space: pre-wrap; }       */
+
+/* Hyperlink References */
+a { text-decoration: none; }
+
+/* External Targets       */
+/*   span.target.external */
+/* Internal Targets       */
+/*   span.target.internal */
+/* Footnote References    */
+/*   a[role="doc-noteref"] */
+/* Citation References    */
+/*   a.citation-reference */
+
+</style>
+</head>
+<body>
+<main>
+
+
+<section id="ebics-banking-protocol">
+<h2>EBICS Banking Protocol</h2>
 <p><strong>Exchange files directly with your banks from Odoo, with no portal and nobody logging in.</strong></p>
 <p>EBICS, the Electronic Banking Internet Communication Standard, is the channel European
 banks open to companies that want their software to talk to the bank. Bank statements are
@@ -12,46 +620,46 @@ survive your next migration.</p>
 <p>If you are still working out whether EBICS is the right channel for you, we explain it
 without the jargon, with screen recordings of the flow in Odoo, on
 <a class="reference external" href="https://www.noviat.com/ebics">noviat.com/ebics</a>.</p>
-<img alt="Statements come down as camt.053 or camt.052 files, payment files go up as pain.001 or pain.008, and your keys stay on your own server" src="ebics_flow.png" style="width: 100%;" />
-<div class="section" id="what-you-get">
-<h2>What you get</h2>
+<img alt="Statements come down as camt.053 or camt.052 files, payment files go up as pain.001 or pain.008, and your keys stay on your own server" src="https://raw.githubusercontent.com/Noviat/account_ebics/19.0/account_ebics/static/description/ebics_flow.png" style="width: 100%;" />
+<section id="what-you-get">
+<h3>What you get</h3>
 <ul class="simple">
-<li><strong>Statements that arrive on their own.</strong> A scheduled task collects the files your bank
-publishes, for every account, and processes them into bank statements.</li>
-<li><strong>Payments that leave the same way.</strong> A payment batch or a payment order is uploaded to
+<li><p><strong>Statements that arrive on their own.</strong> A scheduled task collects the files your bank
+publishes, for every account, and processes them into bank statements.</p></li>
+<li><p><strong>Payments that leave the same way.</strong> A payment batch or a payment order is uploaded to
 the bank in the format the bank expects, without exporting a file and re-uploading it
-somewhere else.</li>
-<li><strong>Several companies, one connection.</strong> Keys are held per bank rather than per company:
+somewhere else.</p></li>
+<li><p><strong>Several companies, one connection.</strong> Keys are held per bank rather than per company:
 when fifteen entities bank with the same institution, the bank sends a single daily file
-carrying fifteen statements and the module puts each statement in the right company.</li>
-<li><strong>No bank credentials in Odoo.</strong> The connection uses your own company keys, generated on
+carrying fifteen statements and the module puts each statement in the right company.</p></li>
+<li><p><strong>No bank credentials in Odoo.</strong> The connection uses your own company keys, generated on
 your side and kept on your server. Access to the EBICS configuration is a permission of
-its own ('EBICS Manager'), separate from ordinary accounting rights.</li>
-<li><strong>A test mode, where your bank offers one.</strong> French banks accept a test flag, so a file
+its own ('EBICS Manager'), separate from ordinary accounting rights.</p></li>
+<li><p><strong>A test mode, where your bank offers one.</strong> French banks accept a test flag, so a file
 can be submitted and validated before anything is switched to production. German and
 Swiss banks generally do not: there the first payment is a real one, kept small and sent
-to an account you control.</li>
-<li><strong>A trace of every exchange.</strong> Each download and each upload is a record, with the file
-it carried, the moment it happened and the user behind it.</li>
+to an account you control.</p></li>
+<li><p><strong>A trace of every exchange.</strong> Each download and each upload is a record, with the file
+it carried, the moment it happened and the user behind it.</p></li>
 </ul>
 <p><strong>EBICS 2.4</strong>, <strong>EBICS 2.5</strong> and <strong>EBICS 3.0</strong> are supported. EBICS 3.0, the current
 specification since December 2022, names what is exchanged with BTF instead of the
 country-specific order type codes of EBICS 2.x. Many banks still run 2.4 or 2.5 in parallel.</p>
-</div>
-<div class="section" id="what-travels-over-the-link">
-<h2>What travels over the link</h2>
+</section>
+<section id="what-travels-over-the-link">
+<h3>What travels over the link</h3>
 <ul class="simple">
-<li><strong>Coming in:</strong> camt.053 for the end of day statement, camt.052 for intraday movements
-where the bank offers them, and national formats such as the French CFONB.</li>
-<li><strong>Going out:</strong> pain.001 for credit transfers and pain.008 for direct debits, generated by
-Odoo from your payment batches.</li>
+<li><p><strong>Coming in:</strong> camt.053 for the end of day statement, camt.052 for intraday movements
+where the bank offers them, and national formats such as the French CFONB.</p></li>
+<li><p><strong>Going out:</strong> pain.001 for credit transfers and pain.008 for direct debits, generated by
+Odoo from your payment batches.</p></li>
 </ul>
 <p>We do not process MT940 statements: the format carries bank and country specific variations,
 and the Odoo community stopped maintaining a general parser for it after Odoo 10. Where a
 bank publishes camt.053 alongside it, which is now the usual case, that is the format to use.</p>
-</div>
-<div class="section" id="which-banks">
-<h2>Which banks</h2>
+</section>
+<section id="which-banks">
+<h3>Which banks</h3>
 <p>Any bank that publishes an EBICS access point can be connected. The standard is maintained by
 EBICS SC, a company held by the German, French, Swiss and Austrian banking bodies
 (DK, CFONB, SIX and PSA), and it is the standard corporate channel in those countries.</p>
@@ -60,9 +668,9 @@ EBICS SC, a company held by the German, French, Swiss and Austrian banking bodie
 returns the SEPA services the bank offers, the EBICS versions it supports and its Host-ID.</p>
 <p>A bank missing from that directory is not a no: it is joonis' own list, not an official
 register. Ask your bank whether it publishes an EBICS access point.</p>
-</div>
-<div class="section" id="what-it-costs">
-<h2>What it costs</h2>
+</section>
+<section id="what-it-costs">
+<h3>What it costs</h3>
 <p><strong>This module is free software</strong>, published under LGPL-3. There is no licence fee, no
 subscription and no per-connection charge from Noviat.</p>
 <p>It does however rely on the <a class="reference external" href="https://pypi.python.org/pypi/fintech">fintech</a> library from
@@ -75,82 +683,88 @@ published on
 <a class="reference external" href="https://www.joonis.de/en/fintech/prices/">joonis.de</a>.</p>
 <p>Your bank may also charge a subscription for the EBICS channel itself. It varies from one
 bank to another and is billed by the bank, separately from anything on the Odoo side.</p>
-</div>
-<div class="section" id="requirements">
-<h2>Requirements</h2>
+</section>
+<section id="requirements">
+<h3>Requirements</h3>
 <p>The module depends on two Python libraries:</p>
 <ul class="simple">
-<li><a class="reference external" href="https://pypi.python.org/pypi/fintech">fintech</a></li>
-<li><a class="reference external" href="https://pypi.python.org/pypi/cryptography">cryptography</a></li>
+<li><p><a class="reference external" href="https://pypi.python.org/pypi/fintech">fintech</a></p></li>
+<li><p><a class="reference external" href="https://pypi.python.org/pypi/cryptography">cryptography</a></p></li>
 </ul>
 <p>Because the connection needs a Python library and your key files on the server, it runs on
 <strong>Odoo.sh</strong> or on an <strong>on-premise</strong> installation.</p>
 <p>The EBICS test mode for uploads requires fintech 4.3.4 or higher for EBICS 2.x and fintech
 7.2.7 or higher for EBICS 3.0. SWIFT 3SKey support requires fintech 6.4 or higher, and the signature passphrase
 fintech 7.3.1 or higher.</p>
-<div class="section" id="fintech-licence">
-<h3>Fintech licence</h3>
-<p>With a fintech licence, add its parameters to the <tt class="docutils literal">[options]</tt> section of the Odoo server
+<section id="fintech-licence">
+<h4>Fintech licence</h4>
+<p>With a fintech licence, add its parameters to the <span class="docutils literal">[options]</span> section of the Odoo server
 configuration file:</p>
 <ul class="simple">
-<li><tt class="docutils literal">fintech_register_name</tt>: the name of the licensee;</li>
-<li><tt class="docutils literal">fintech_register_keycode</tt>: the keycode of the licensed version.</li>
+<li><p><span class="docutils literal">fintech_register_name</span>: the name of the licensee;</p></li>
+<li><p><span class="docutils literal">fintech_register_keycode</span>: the keycode of the licensed version.</p></li>
 </ul>
 <p>Example:</p>
-<pre class="literal-block">
-; fintech
+<pre class="literal-block">; fintech
 fintech_register_name = MyCompany
-fintech_register_keycode = AB1CD-E2FG-3H-IJ4K-5L
-</pre>
-</div>
-</div>
-<div class="section" id="companion-modules">
-<h2>Companion modules</h2>
+fintech_register_keycode = AB1CD-E2FG-3H-IJ4K-5L</pre>
+</section>
+</section>
+<section id="companion-modules">
+<h3>Companion modules</h3>
 <p>From this repository:</p>
 <ul class="simple">
-<li><strong>EBICS - Odoo Enterprise Integration</strong> (<tt class="docutils literal">account_ebics_oe</tt>): required on Odoo
-Enterprise; installed automatically.</li>
-<li><strong>EBICS - Scheduled File Import</strong> (<tt class="docutils literal">account_ebics_batch</tt>): downloads and processes the
-files of every connection on a schedule.</li>
-<li><strong>EBICS - Batch Payments (Odoo Enterprise)</strong> (<tt class="docutils literal">account_ebics_batch_payment</tt>): uploads
-the batch payments of the Odoo Enterprise <tt class="docutils literal">account_batch_payment</tt> module.</li>
-<li><strong>EBICS - Payment Orders (OCA)</strong> (<tt class="docutils literal">account_ebics_payment_order</tt>): uploads the payment
-orders of the OCA <tt class="docutils literal">account_payment_order</tt> module
-(<a class="reference external" href="https://github.com/OCA/bank-payment">OCA/bank-payment</a>).</li>
+<li><p><strong>EBICS - Odoo Enterprise Integration</strong> (<span class="docutils literal">account_ebics_oe</span>): required on Odoo
+Enterprise; installed automatically.</p></li>
+<li><p><strong>EBICS - Batch Payments (Odoo Enterprise)</strong> (<span class="docutils literal">account_ebics_batch_payment</span>): uploads
+the batch payments of the Odoo Enterprise <span class="docutils literal">account_batch_payment</span> module.</p></li>
+<li><p><strong>EBICS - Payment Orders (OCA)</strong> (<span class="docutils literal">account_ebics_payment_order</span>): uploads the payment
+orders of the OCA <span class="docutils literal">account_payment_order</span> module
+(<a class="reference external" href="https://github.com/OCA/bank-payment">OCA/bank-payment</a>).</p></li>
 </ul>
 <p>To process the downloaded statements, install the module of each format you receive:</p>
 <ul class="simple">
-<li><strong>camt.053, camt.052 and camt.054</strong>: <tt class="docutils literal">account_statement_import_camt</tt>
+<li><p><strong>camt.053, camt.052 and camt.054</strong>: <span class="docutils literal">account_statement_import_camt</span>
 (<a class="reference external" href="https://github.com/OCA/bank-statement-import">OCA/bank-statement-import</a>). For
-camt.053, the Odoo Enterprise <tt class="docutils literal">account_bank_statement_import_camt</tt> works too.</li>
-<li><strong>French CFONB</strong>: <tt class="docutils literal">account_statement_import_fr_cfonb</tt>
-(<a class="reference external" href="https://github.com/OCA/l10n-france">OCA/l10n-france</a>).</li>
+camt.053, the Odoo Enterprise <span class="docutils literal">account_bank_statement_import_camt</span> works too.</p></li>
+<li><p><strong>French CFONB</strong>: <span class="docutils literal">account_statement_import_fr_cfonb</span>
+(<a class="reference external" href="https://github.com/OCA/l10n-france">OCA/l10n-france</a>).</p></li>
 </ul>
-<p>Recommended with several financial journals: <tt class="docutils literal">account_usability</tt>
+<p>Recommended with several financial journals: <span class="docutils literal">account_usability</span>
 (<a class="reference external" href="https://github.com/OCA/account-financial-tools">OCA/account-financial-tools</a>), which adds
 accounting menus such as a list of all bank statements, including those downloaded by the
 scheduled import.</p>
-</div>
-<div class="section" id="getting-your-bank-online">
-<h2>Getting your bank online</h2>
+</section>
+<section id="getting-your-bank-online">
+<h3>Getting your bank online</h3>
 <p>The configuration on the Odoo side takes fifteen to thirty minutes. What sets the pace of a
 project is the bank, and it is almost never for a technical reason:</p>
 <ul class="simple">
-<li><strong>The bank opens the access.</strong> You receive the host ID, the address of the access point,
-your partner and user identifiers, and a letter carrying the hash values of the bank's keys.</li>
-<li><strong>INI and HIA.</strong> Odoo generates your key pairs for signature, authentication and encryption,
+<li><p><strong>The bank opens the access.</strong> You receive the host ID, the address of the access point,
+your partner and user identifiers, and a letter carrying the hash values of the bank's keys.</p></li>
+<li><p><strong>INI and HIA.</strong> Odoo generates your key pairs for signature, authentication and encryption,
 sends the public keys to the bank and produces the initialisation letters, which you print,
-sign and send. The bank compares them by hand with the keys it received online.</li>
-<li><strong>HPB.</strong> Once the bank has activated your access, you retrieve its public keys and compare
+sign and send. The bank compares them by hand with the keys it received online.</p></li>
+<li><p><strong>HPB.</strong> Once the bank has activated your access, you retrieve its public keys and compare
 their hash values with the letter it sent you. That comparison is what makes the channel
-trustworthy.</li>
-<li><strong>The first exchange.</strong> Statements come down first. Payments follow, as a test file where
-the bank supports the test flag, otherwise as a real transfer of a small amount.</li>
+trustworthy.</p></li>
+<li><p><strong>The first exchange.</strong> Statements come down first. Payments follow, as a test file where
+the bank supports the test flag, otherwise as a real transfer of a small amount.</p></li>
 </ul>
 <p>Count in weeks per bank rather than days, and start the contract and the paperwork early.</p>
-</div>
-<div class="section" id="configuration">
-<h2>Configuration</h2>
+</section>
+<section id="installation">
+<h3>Installation</h3>
+<p><strong>Upgrading from versions prior to account_ebics 20.0.1.1.0</strong>:
+If <span class="docutils literal">account_ebics_batch</span> is present in your addons path, remove its directory
+before running the upgrade. Its functionality has been merged into this module.</p>
+<p>If the directory is left on disk, the upgrade completes correctly but Odoo will
+rediscover <span class="docutils literal">account_ebics_batch</span> on the next restart and add it back to the
+module list as <em>Not Installed</em>. It will not cause errors, but removing it keeps
+the installation clean.</p>
+</section>
+<section id="configuration">
+<h3>Configuration</h3>
 <p>The menus are those of Odoo Enterprise; on Odoo Community, the application is called
 <em>Invoicing</em> instead of <em>Accounting</em>.</p>
 <p><strong>Who may configure.</strong> In <em>Settings &gt; Users</em>, add the users who maintain the EBICS
@@ -160,67 +774,95 @@ formats you exchange with your banks are defined; the common ones are created at
 installation. A missing format can be reported on
 <a class="reference external" href="https://github.com/Noviat/account_ebics/issues">GitHub</a>.</p>
 <p>A download format can carry a <strong>Download Process Method</strong>, run by the <em>Process</em> button of a
-downloaded file: <tt class="docutils literal">camt.053</tt>, <tt class="docutils literal">camt.052</tt>, <tt class="docutils literal">camt.054</tt> and <tt class="docutils literal">cfonb120</tt>. Each needs the
+downloaded file: <span class="docutils literal">camt.053</span>, <span class="docutils literal">camt.052</span>, <span class="docutils literal">camt.054</span> and <span class="docutils literal">cfonb120</span>. Each needs the
 module of its format (see Companion modules); Odoo tells you which one when it is missing.</p>
 <p><strong>Bank connections.</strong> In <em>Accounting &gt; Configuration &gt; EBICS &gt; EBICS Configuration</em>, create one
 connection per bank contract, with the identifiers your bank sent you.</p>
-<img alt="A downloaded camt.053 statement file in Odoo, before processing" src="ebics_download.png" style="width: 100%;" />
-</div>
-<div class="section" id="usage">
-<h2>Usage</h2>
+<img alt="A downloaded camt.053 statement file in Odoo, before processing" src="https://raw.githubusercontent.com/Noviat/account_ebics/19.0/account_ebics/static/description/ebics_download.png" style="width: 100%;" />
+<section id="scheduled-import">
+<h4>Scheduled import</h4>
+<p>A scheduled action <strong>EBICS Batch Import</strong> is created <strong>inactive</strong> at installation, with a
+daily interval. Activate it in <em>Settings &gt; Technical &gt; Automation &gt; Scheduled Actions</em>
+(developer mode), and adapt its interval if needed.</p>
+<p>The action runs the following method on all confirmed connections:</p>
+<pre class="literal-block">model._batch_import()</pre>
+<p>To limit it to specific connections, pass their ids:</p>
+<pre class="literal-block">model._batch_import(ebics_config_ids=[1, 3])</pre>
+<p>Batch Import Logs are listed under <em>EBICS Processing &gt; Batch Import Logs</em>.</p>
+</section>
+</section>
+<section id="usage">
+<h3>Usage</h3>
 <p>The <strong>EBICS Processing</strong> menu, in the top bar of the Accounting application, lists the
 downloaded and uploaded files and offers manual downloads and uploads.</p>
 <p>Downloaded files are processed into bank statements. Uploads are launched from the payment
 batch or the payment order, with the format set in the configuration: on the payment
 mode for a payment order, on the journal's payment method for a batch payment.</p>
-<img alt="Uploading a pain.001 SEPA credit transfer file over EBICS 3.0, with the test mode option" src="ebics_upload.png" style="width: 100%;" />
-</div>
-<div class="section" id="diagnostics">
-<h2>Diagnostics</h2>
+<p>Every run of the automatic download via the <strong>EBICS Batch Import</strong> scheduled action
+creates a <strong>Batch Import Log</strong> that records which files were processed and what went wrong;
+the <em>Reprocess</em> button retries any files still in draft until all errors are cleared.</p>
+<img alt="Uploading a pain.001 SEPA credit transfer file over EBICS 3.0, with the test mode option" src="https://raw.githubusercontent.com/Noviat/account_ebics/19.0/account_ebics/static/description/ebics_upload.png" style="width: 100%;" />
+</section>
+<section id="diagnostics">
+<h3>Diagnostics</h3>
 <p>To diagnose the connection with your bank, add this line to the Odoo server configuration
 file:</p>
-<pre class="literal-block">
-log_handler = fintech.ebics:DEBUG
-</pre>
-<div class="section" id="ebics-return-codes">
-<h3>EBICS return codes</h3>
+<pre class="literal-block">log_handler = fintech.ebics:DEBUG</pre>
+<section id="ebics-return-codes">
+<h4>EBICS return codes</h4>
 <p>During an upload or a download, your bank may return an error code, for example:</p>
-<pre class="literal-block">
-EBICS Functional Error:
-EBICS_NO_DOWNLOAD_DATA_AVAILABLE (code: 90005)
-</pre>
-<p>The codes are explained on <a class="reference external" href="https://www.ebics.org">ebics.org</a> and in the <tt class="docutils literal">doc</tt> folder of
-this module (<tt class="docutils literal">EBICS_Annex1_ReturnCodes</tt>).</p>
-</div>
-<div class="section" id="electronic-distributed-signature-eds">
-<h3>Electronic Distributed Signature (EDS)</h3>
-<p>Where your bank supports EBICS T, Odoo prepares the file and holds no signing credentials
-at all: the payment is approved in your own signing application, which is what a segregation
-of duties policy usually demands. Where it does not, which happens with German and Swiss
-banks, the signing key sits on your Odoo server, and you can protect it with a separate
-signature passphrase that is never stored and is asked for every signed transaction.</p>
-<p>External signing apps include BankingVEU
+<pre class="literal-block">EBICS Functional Error:
+EBICS_NO_DOWNLOAD_DATA_AVAILABLE (code: 90005)</pre>
+<p>The codes are explained on <a class="reference external" href="https://www.ebics.org">ebics.org</a> and in the <span class="docutils literal">doc</span> folder of
+this module (<span class="docutils literal">EBICS_Annex1_ReturnCodes</span>).</p>
+</section>
+<section id="ebics-ts-transport-and-signature-and-ebics-eds-electronic-distributed-signature">
+<h4>EBICS TS (Transport and Signature) and EBICS EDS (Electronic Distributed Signature)</h4>
+<p>When configuring the bank connection as EBICS T, Odoo prepares the file and holds no signing
+credentials at all: the payment is approved in your own signing application, which is what
+a segregation of duties policy usually demands.
+If you prefer not to do this or when the bank's web/mobile banking app does not support
+unsigned payment files, you can upload signed files.
+In this case, the signing key sits on your Odoo server, and you can protect it with
+a separate signature passphrase that is never stored and is asked for every signed transaction.</p>
+<p>You can also explore the use of external signing apps such as BankingVEU
 (<a class="reference external" href="https://play.google.com/store/apps/details?id=subsembly.bankingveu">Android</a>,
 <a class="reference external" href="https://apps.apple.com/de/app/bankingveu/id1578694190">iOS</a>).</p>
-</div>
-</div>
-<div class="section" id="roadmap">
-<h2>Roadmap</h2>
+</section>
+</section>
+<section id="roadmap">
+<h3>Roadmap</h3>
 <ul class="simple">
-<li>Import externally generated keys and certificates (today only the 3SKey signature
-certificate).</li>
-<li>Support the SWIFT 3SKey signing JavaScript library
-(<a class="reference external" href="https://www2.swift.com/3skey/help/sconnect.html">SConnect</a>).</li>
+<li><p>Import externally generated keys and certificates (today only the 3SKey signature
+certificate).</p></li>
+<li><p>Support the SWIFT 3SKey signing JavaScript library
+(<a class="reference external" href="https://www2.swift.com/3skey/help/sconnect.html">SConnect</a>).</p></li>
 </ul>
+<aside class="system-message">
+<p class="system-message-title">System Message: WARNING/2 (<span class="docutils literal">README.rst</span>, line 3); <em><a href="#github-1">backlink</a></em></p>
+<p>Duplicate explicit target name: &quot;github&quot;.</p>
+</aside>
 <p>Issues and pull requests are welcome on
 <a class="reference external" href="https://github.com/Noviat/account_ebics">GitHub</a>.</p>
-</div>
-<div class="section" id="credits">
-<h2>Credits</h2>
+</section>
+<section id="changelog">
+<h3>Changelog</h3>
+<section id="section-1">
+<h4>20.0.1.1.0 (2026-11-17)</h4>
+<p>The automated download of EBICS files (bank statements, payment status reports) was up to
+Odoo 19.0 provided by the <span class="docutils literal">account_ebics_batch</span> module.
+This functionality has now been integrated into the base <span class="docutils literal">account_ebics</span> module.</p>
+</section>
+</section>
+<section id="credits">
+<h3>Credits</h3>
 <p>This module is developed and maintained by <a class="reference external" href="https://www.noviat.com">Noviat</a>, Odoo
 integrator in Belgium, specialised in accounting and finance since 2009.</p>
 <p>We implement it, we configure the connection with your banks and we support you through the
 first cycles. If you want help getting a bank online, tell us which banks you use:
 <a class="reference external" href="https://www.noviat.com/ebics">https://www.noviat.com/ebics</a></p>
-</div>
-</div>
+</section>
+</section>
+</main>
+</body>
+</html>
