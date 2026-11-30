@@ -127,7 +127,7 @@ class EbicsConfig(models.Model):
 
     @api.model
     def _default_ebics_keys(self):
-        return f"/etc/odoo/ebics_keys/{self.env.cr.dbname}"
+        return f"/home/odoo/ebics_keys/{self.env.cr.dbname}"
 
     @api.constrains("ebics_key_bitlength")
     def _check_ebics_key_bitlength(self):
