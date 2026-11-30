@@ -51,7 +51,7 @@ class EbicsConfig(models.Model):
         ],
         string="EBICS protocol version",
         required=True,
-        default="H004",
+        default="H005",
     )
     ebics_partner = fields.Char(
         string="EBICS PartnerID",
