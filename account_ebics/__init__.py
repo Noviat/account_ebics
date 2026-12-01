@@ -15,7 +15,7 @@ except Exception:  # noqa: BLE001 - the module must load without fintech
 @functools.cached_property
 def neutralized(self):
     return bool(
-        self["ir.config_parameter"].sudo().get_param("database.is_neutralized")
+        self["ir.config_parameter"].sudo().get_bool("database.is_neutralized")
         or self["ir.ui.view"]
         .sudo()
         .search_count(

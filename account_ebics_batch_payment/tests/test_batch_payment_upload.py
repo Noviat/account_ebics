@@ -1,11 +1,11 @@
 # Copyright 2026 Noviat.
 # License LGPL-3 or later (https://www.gnu.org/licenses/lgpl).
 
-import base64
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
+from odoo.tools.binary import BinaryBytes
 
 from odoo.addons.account_ebics.tests.common import EbicsTestCommon, FakeEbicsClient
 
@@ -25,7 +25,7 @@ class TestBatchPaymentUpload(EbicsTestCommon):
                 "journal_id": self.journal.id,
                 "batch_type": "outbound",
                 "payment_method_id": self.method.id,
-                "export_file": base64.b64encode(b"<Document>pain.001</Document>"),
+                "export_file": BinaryBytes(b"<Document>pain.001</Document>"),
                 "export_filename": "batch.xml",
             }
         )
