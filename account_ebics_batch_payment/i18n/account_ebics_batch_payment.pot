@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,63 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: account_ebics_batch_payment
+#: model:ir.module.module,description:base.module_account_ebics_batch_payment
+msgid ""
+"========================================\n"
+"EBICS - Batch Payments (Odoo Enterprise)\n"
+"========================================\n"
+"\n"
+"**Send a payment batch to the bank from Odoo, without touching a file.**\n"
+"\n"
+"This module lets you upload an Odoo Enterprise batch payment to the bank over EBICS. You\n"
+"validate the batch, Odoo generates the payment file in the format the bank expects and\n"
+"submits it. Nothing is exported to a folder and nothing is uploaded to a portal, which also\n"
+"means nothing can be altered on the way.\n"
+"\n"
+".. image:: https://raw.githubusercontent.com/Noviat/account_ebics/19.0/account_ebics_batch_payment/static/description/ebics_upload.png\n"
+"   :alt: Uploading a payment file over EBICS, with the test mode option\n"
+"   :width: 100%\n"
+"\n"
+"Installation\n"
+"============\n"
+"\n"
+"This module depends on:\n"
+"\n"
+"- ``account_ebics`` (https://github.com/Noviat/account_ebics);\n"
+"- ``account_batch_payment`` (Odoo Enterprise).\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"On the bank journal, in the incoming and outgoing payment methods, show the optional\n"
+"**EBICS File Format** column and set the format of each payment method, for example\n"
+"pain.001 for SEPA credit transfers and pain.008 for direct debits. The formats offered are\n"
+"those of the journal's confirmed EBICS connection.\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"Validate the batch payment, then click **EBICS Upload**.\n"
+"\n"
+"Part of the EBICS suite\n"
+"=======================\n"
+"\n"
+"This module extends **EBICS Banking Protocol** (``account_ebics``), the EBICS implementation\n"
+"for Odoo developed and maintained by Noviat. Install it first:\n"
+"https://github.com/Noviat/account_ebics\n"
+"\n"
+"What EBICS is and what it changes, in plain language, with screen recordings of the flow:\n"
+"https://www.noviat.com/ebics\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Developed and maintained by `Noviat <https://www.noviat.com>`_, Odoo integrator in Belgium,\n"
+"specialised in accounting and finance since 2009. We configure the connection with your banks\n"
+"and support you through the first cycles.\n"
+msgstr ""
 
 #. module: account_ebics_batch_payment
 #. odoo-python
@@ -26,6 +83,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_ebics_batch_payment.field_account_payment_method__display_name
 #: model:ir.model.fields,field_description:account_ebics_batch_payment.field_account_payment_method_line__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: account_ebics_batch_payment
+#: model:ir.module.module,shortdesc:base.module_account_ebics_batch_payment
+msgid "EBICS - Batch Payments (Odoo Enterprise)"
 msgstr ""
 
 #. module: account_ebics_batch_payment
@@ -105,8 +167,17 @@ msgstr ""
 
 #. module: account_ebics_batch_payment
 #: model:ir.model,name:account_ebics_batch_payment.model_account_payment_method
+msgid "Payment Method"
+msgstr ""
+
+#. module: account_ebics_batch_payment
 #: model:ir.model,name:account_ebics_batch_payment.model_account_payment_method_line
-msgid "Payment Methods"
+msgid "Payment Method Line"
+msgstr ""
+
+#. module: account_ebics_batch_payment
+#: model:ir.module.module,summary:base.module_account_ebics_batch_payment
+msgid "Send an Odoo Enterprise batch payment to the bank over EBICS"
 msgstr ""
 
 #. module: account_ebics_batch_payment
